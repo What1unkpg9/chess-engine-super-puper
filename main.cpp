@@ -842,7 +842,7 @@ struct Position {
     }
 
     void printBoard(bool chess960) const {
-        static constexpr char PCHARS[13] = "PNBRQKpnbrqk.";
+        static constexpr char PCHARS[14] = "PNBRQKpnbrqk.";
         std::cout << "\n +---+---+---+---+---+---+---+---+\n";
         for (int r = 7; r >= 0; --r) {
             std::cout << " |";
@@ -2702,7 +2702,7 @@ private:
                     effSoft = (softLimitMs_ * 65ULL) / 100ULL;
                 } else if (depth >= 4 && (bestMoveStability == 0 || score < prevScore - 35)) {
                     // Best move changed or score dropped sharply: extend up to hard limit
-                    effSoft = std::min(hardLimitMs_, (softLimitMs_ * 175ULL) / 100ULL);
+                    effSoft = std::min<U64>(hardLimitMs_, (softLimitMs_ * 175ULL) / 100ULL);
                 }
                 if (elapsed >= effSoft) {
                     break;
