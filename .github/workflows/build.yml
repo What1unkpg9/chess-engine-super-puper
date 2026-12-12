@@ -5,14 +5,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
-permissions: {}
-
 jobs:
   build-linux:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@v4
 
       - name: Compile C++ engine
         run: |
@@ -20,7 +18,7 @@ jobs:
           chmod +x my_engine
 
       - name: Upload Linux binary
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f4aefabf87 # v4.6.2
+        uses: actions/upload-artifact@v4
         with:
           name: my_engine-linux
           path: my_engine
